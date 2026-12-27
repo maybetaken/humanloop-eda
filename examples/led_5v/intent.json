@@ -1,0 +1,33 @@
+{
+  "schema": "humanloop.intent.v1",
+  "project": "led-5v-indicator",
+  "title": "5V 电源指示板（离线闭环演示）",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "5V 输入经 R1 限流点亮 D1",
+      "acceptance": "VCC_5V → R1 → LED_A → D1 → GND 形成回路",
+      "source": "演示意图（不是实测电路）"
+    },
+    {
+      "id": "R2",
+      "text": "C1 对 VCC_5V 去耦",
+      "acceptance": "C1 跨接 VCC_5V 与 GND",
+      "source": "演示意图"
+    }
+  ],
+  "components": [
+    {"ref": "J1", "value": "2P 2.54mm header", "pins": {"1": "VCC_5V", "2": "GND"}},
+    {"ref": "R1", "value": "1k", "pins": {"1": "VCC_5V", "2": "LED_A"}},
+    {"ref": "D1", "value": "Red LED", "pins": {"1": "LED_A", "2": "GND"}},
+    {"ref": "C1", "value": "100nF", "pins": {"1": "VCC_5V", "2": "GND"}}
+  ],
+  "constraints": {
+    "allowed_single_pin_nets": [],
+    "ampacity": []
+  },
+  "verification": {
+    "required": ["V-INTENT-NETLIST", "V-SINGLE-PIN-NET", "V-TEXT-LAYOUT"],
+    "note": "离线演示不连 EDA，因此没把 V-ERC-NATIVE / V-DRC-NATIVE 放进 required；真实 EDA 运行时必须把原生检查加入 required。"
+  }
+}

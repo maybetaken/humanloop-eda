@@ -1,0 +1,22 @@
+{
+  "schema": "humanloop.snapshot.v1",
+  "project": "led-5v-indicator",
+  "revision": "r0-broken",
+  "source": {"kind": "design_json", "note": "离线演示快照：模拟从 EDA 回读/落图后带缺陷的状态"},
+  "components": {
+    "J1": {"value": "2P 2.54mm header", "pins": {"1": {"name": "VCC", "net": "VCC_5V"}, "2": {"name": "GND", "net": "GND"}}},
+    "R1": {"value": "1k", "pins": {"1": {"name": "1", "net": "VCC_5V"}, "2": {"name": "2", "net": "LED_K"}}},
+    "D1": {"value": "Red LED", "pins": {"1": {"name": "A", "net": "GND"}, "2": {"name": "K", "net": "LED_A"}}},
+    "C1": {"value": "100nF", "pins": {"1": {"name": "1", "net": "VCC_5V"}, "2": {"name": "2", "net": null}}}
+  },
+  "pages": {
+    "p1": {"bbox": [0, 0, 400, 300], "svg": "fixture-p1.svg"}
+  },
+  "texts": [
+    {"page": "p1", "text": "VCC_5V", "x": 100, "y": 100, "font_size": 10, "anchor": "start", "rot": 0},
+    {"page": "p1", "text": "VCC_5V", "x": 102, "y": 101, "font_size": 10, "anchor": "start", "rot": 0},
+    {"page": "p1", "text": "GND", "x": 200, "y": 100, "font_size": 10, "anchor": "start", "rot": 0},
+    {"page": "p1", "text": "LEGACY_NET", "x": -40, "y": 100, "font_size": 10, "anchor": "start", "rot": 0}
+  ],
+  "native": {}
+}

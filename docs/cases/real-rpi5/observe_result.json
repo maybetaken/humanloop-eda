@@ -1,0 +1,54 @@
+{
+  "cli": "/Applications/嘉立创EDA(专业版).app/Contents/MacOS/LCEDA-Pro",
+  "project": "树莓派5B房车通信载板",
+  "components": 144,
+  "pins": 464,
+  "nets": 82,
+  "texts": 1626,
+  "pages": 9,
+  "native": {
+    "erc": {
+      "errors": 0,
+      "warnings": 1,
+      "rules": {
+        "ATTRMATCHCODE": 1
+      },
+      "source": "eda.sch_Drc.check",
+      "raw_count": 1
+    },
+    "drc": {
+      "errors": 0,
+      "warnings": 0,
+      "rules": {},
+      "source": "eda.pcb_Drc.check",
+      "raw_count": 0
+    }
+  },
+  "issues": {
+    "C-TEXT-OVERLAP": 105
+  },
+  "blocking": 105,
+  "artifacts": {
+    "workdir": "/private/var/folders/0w/b9wzn1p13kz9kppzh2r73ksr0000gn/T/opencode/live-rpi5",
+    "project_copy": "/private/var/folders/0w/b9wzn1p13kz9kppzh2r73ksr0000gn/T/opencode/live-rpi5/project_copy",
+    "svg_dir": "/private/var/folders/0w/b9wzn1p13kz9kppzh2r73ksr0000gn/T/opencode/live-rpi5/svg",
+    "png_dir": "/private/var/folders/0w/b9wzn1p13kz9kppzh2r73ksr0000gn/T/opencode/live-rpi5/png",
+    "erc": {
+      "errors": 0,
+      "warnings": 1,
+      "rules": {
+        "ATTRMATCHCODE": 1
+      },
+      "source": "eda.sch_Drc.check",
+      "raw_count": 1
+    },
+    "svg_zip": "/private/var/folders/0w/b9wzn1p13kz9kppzh2r73ksr0000gn/T/opencode/live-rpi5/svg_export.zip",
+    "drc": {
+      "errors": 0,
+      "warnings": 0,
+      "rules": {},
+      "source": "eda.pcb_Drc.check",
+      "raw_count": 0
+    }
+  }
+}

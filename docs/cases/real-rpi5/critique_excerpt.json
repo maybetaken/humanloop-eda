@@ -1,0 +1,359 @@
+{
+  "stats": {
+    "issues_total": 105,
+    "blocking": 105,
+    "by_rule": {
+      "C-TEXT-OVERLAP": 105
+    },
+    "by_severity": {
+      "warn": 105
+    },
+    "components": 144,
+    "pins": 464,
+    "nets": 82,
+    "texts": 1626
+  },
+  "by_page": {
+    "01_POWER_INPUT": 7,
+    "02_POWER_BRANCHES": 5,
+    "03_RPI40_HARNESS": 5,
+    "04_CAN1": 15,
+    "05_CAN2": 15,
+    "06_RS485_1": 15,
+    "07_RS485_2": 15,
+    "08_RS485_3": 15,
+    "09_RTC_DEBUG": 13
+  },
+  "sample_issues": [
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「F1」与「VIN_SOLAR_RAW」重叠（占较小框 30%，估算）",
+      "page": "01_POWER_INPUT",
+      "evidence": {
+        "text_index_a": 44,
+        "text_index_b": 129,
+        "text_a": "F1",
+        "text_b": "VIN_SOLAR_RAW",
+        "text_a_xy": [
+          185.0,
+          -655.0
+        ],
+        "text_b_xy": [
+          160.0,
+          -650.0
+        ],
+        "overlap_ratio": 0.302,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「2」与「PI_GND」重叠（占较小框 84%，估算）",
+      "page": "01_POWER_INPUT",
+      "evidence": {
+        "text_index_a": 48,
+        "text_index_b": 138,
+        "text_a": "2",
+        "text_b": "PI_GND",
+        "text_a_xy": [
+          374.5,
+          -649.09
+        ],
+        "text_b_xy": [
+          350.0,
+          -650.0
+        ],
+        "overlap_ratio": 0.844,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「U3」与「VCAP_IDEAL」重叠（占较小框 29%，估算）",
+      "page": "01_POWER_INPUT",
+      "evidence": {
+        "text_index_a": 57,
+        "text_index_b": 139,
+        "text_a": "U3",
+        "text_b": "VCAP_IDEAL",
+        "text_a_xy": [
+          375.0,
+          -670.0
+        ],
+        "text_b_xy": [
+          365.0,
+          -675.0
+        ],
+        "overlap_ratio": 0.286,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「VIN_SOLAR_RAW」与「VIN_SOLAR_RAW」重叠（占较小框 29%，估算）",
+      "page": "01_POWER_INPUT",
+      "evidence": {
+        "text_index_a": 128,
+        "text_index_b": 129,
+        "text_a": "VIN_SOLAR_RAW",
+        "text_b": "VIN_SOLAR_RAW",
+        "text_a_xy": [
+          122.5,
+          -650.0
+        ],
+        "text_b_xy": [
+          160.0,
+          -650.0
+        ],
+        "overlap_ratio": 0.29,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「VIN_SOLAR」与「VIN_SOLAR」重叠（占较小框 59%，估算）",
+      "page": "01_POWER_INPUT",
+      "evidence": {
+        "text_index_a": 133,
+        "text_index_b": 134,
+        "text_a": "VIN_SOLAR",
+        "text_b": "VIN_SOLAR",
+        "text_a_xy": [
+          300.0,
+          -630.0
+        ],
+        "text_b_xy": [
+          300.0,
+          -645.0
+        ],
+        "overlap_ratio": 0.59,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「VIN_SOLAR」与「VIN_SOLAR」重叠（占较小框 73%，估算）",
+      "page": "01_POWER_INPUT",
+      "evidence": {
+        "text_index_a": 141,
+        "text_index_b": 142,
+        "text_a": "VIN_SOLAR",
+        "text_b": "VIN_SOLAR",
+        "text_a_xy": [
+          655.0,
+          -630.0
+        ],
+        "text_b_xy": [
+          665.0,
+          -630.0
+        ],
+        "overlap_ratio": 0.727,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「VIN_PROT」与「VIN_PROT」重叠（占较小框 69%，估算）",
+      "page": "01_POWER_INPUT",
+      "evidence": {
+        "text_index_a": 165,
+        "text_index_b": 166,
+        "text_a": "VIN_PROT",
+        "text_b": "VIN_PROT",
+        "text_a_xy": [
+          600.0,
+          -400.0
+        ],
+        "text_b_xy": [
+          600.0,
+          -410.0
+        ],
+        "overlap_ratio": 0.692,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「FB_BUCK」与「FB_BUCK」重叠（占较小框 65%，估算）",
+      "page": "02_POWER_BRANCHES",
+      "evidence": {
+        "text_index_a": 310,
+        "text_index_b": 311,
+        "text_a": "FB_BUCK",
+        "text_b": "FB_BUCK",
+        "text_a_xy": [
+          160.0,
+          -695.0
+        ],
+        "text_b_xy": [
+          160.0,
+          -685.0
+        ],
+        "overlap_ratio": 0.648,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「FF_NODE」与「FF_NODE」重叠（占较小框 30%，估算）",
+      "page": "02_POWER_BRANCHES",
+      "evidence": {
+        "text_index_a": 315,
+        "text_index_b": 316,
+        "text_a": "FF_NODE",
+        "text_b": "FF_NODE",
+        "text_a_xy": [
+          280.0,
+          -690.0
+        ],
+        "text_b_xy": [
+          300.0,
+          -690.0
+        ],
+        "overlap_ratio": 0.297,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「EN_BUCK」与「EN_BUCK」重叠（占较小框 65%，估算）",
+      "page": "02_POWER_BRANCHES",
+      "evidence": {
+        "text_index_a": 320,
+        "text_index_b": 321,
+        "text_a": "EN_BUCK",
+        "text_b": "EN_BUCK",
+        "text_a_xy": [
+          480.0,
+          -695.0
+        ],
+        "text_b_xy": [
+          480.0,
+          -685.0
+        ],
+        "overlap_ratio": 0.648,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「PI_GND」与「PI_GND」重叠（占较小框 29%，估算）",
+      "page": "02_POWER_BRANCHES",
+      "evidence": {
+        "text_index_a": 349,
+        "text_index_b": 351,
+        "text_a": "PI_GND",
+        "text_b": "PI_GND",
+        "text_a_xy": [
+          960.0,
+          -710.0
+        ],
+        "text_b_xy": [
+          945.0,
+          -715.0
+        ],
+        "overlap_ratio": 0.287,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「PI_GND」与「PI_GND」重叠（占较小框 29%，估算）",
+      "page": "02_POWER_BRANCHES",
+      "evidence": {
+        "text_index_a": 368,
+        "text_index_b": 370,
+        "text_a": "PI_GND",
+        "text_b": "PI_GND",
+        "text_a_xy": [
+          960.0,
+          -360.0
+        ],
+        "text_b_xy": [
+          945.0,
+          -365.0
+        ],
+        "overlap_ratio": 0.287,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「21」与「RS485_2_RX」重叠（占较小框 45%，估算）",
+      "page": "03_RPI40_HARNESS",
+      "evidence": {
+        "text_index_a": 457,
+        "text_index_b": 518,
+        "text_a": "21",
+        "text_b": "RS485_2_RX",
+        "text_a_xy": [
+          329.5,
+          -416.0
+        ],
+        "text_b_xy": [
+          285.0,
+          -415.0
+        ],
+        "overlap_ratio": 0.451,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「23」与「RS485_2_DE」重叠（占较小框 45%，估算）",
+      "page": "03_RPI40_HARNESS",
+      "evidence": {
+        "text_index_a": 461,
+        "text_index_b": 520,
+        "text_a": "23",
+        "text_b": "RS485_2_DE",
+        "text_a_xy": [
+          329.5,
+          -406.0
+        ],
+        "text_b_xy": [
+          285.0,
+          -405.0
+        ],
+        "overlap_ratio": 0.451,
+        "method": "estimated_text_bbox"
+      }
+    },
+    {
+      "rule": "C-TEXT-OVERLAP",
+      "severity": "warn",
+      "message": "文字「29」与「RS485_1_RX」重叠（占较小框 45%，估算）",
+      "page": "03_RPI40_HARNESS",
+      "evidence": {
+        "text_index_a": 473,
+        "text_index_b": 524,
+        "text_a": "29",
+        "text_b": "RS485_1_RX",
+        "text_a_xy": [
+          329.5,
+          -376.0
+        ],
+        "text_b_xy": [
+          285.0,
+          -375.0
+        ],
+        "overlap_ratio": 0.451,
+        "method": "estimated_text_bbox"
+      }
+    }
+  ]
+}
