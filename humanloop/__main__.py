@@ -51,6 +51,36 @@ def cmd_observe(args) -> int:
     return 0
 
 
+def cmd_observe_pcb(args) -> int:
+    from .eda import EdaCliError
+    from .eda_pcb import observe_pcb, write_observation
+
+    specs = []
+    for raw in args.power_spec or []:
+        parts = raw.split(":")
+        if len(parts) < 3:
+            print(f"power-spec 格式应为 NET:CURRENT:TEMP[:OZ[:LAYER]]，收到 {raw!r}", file=sys.stderr)
+            return 2
+        specs.append(
+            {
+                "net": parts[0],
+                "current_a": float(parts[1]),
+                "max_temp_rise_c": float(parts[2]),
+                "copper_oz": float(parts[3]) if len(parts) > 3 and parts[3] else 1.0,
+                "layer": parts[4] if len(parts) > 4 and parts[4] else "external",
+            }
+        )
+    try:
+        obs = observe_pcb(args.project, args.out)
+    except EdaCliError as exc:
+        print(f"BLOCKED: {exc}", file=sys.stderr)
+        return 2
+    res = write_observation(obs, args.out, power_specs=specs or None)
+    s = res["summary"]
+    print(json.dumps({"project": obs["project"], "pcb": obs["pcb_title"], "counts": s["counts"], "lines_by_layer": s["lines_by_layer"], "checks": [c.to_dict() for c in res["checks"]]}, ensure_ascii=False, indent=2))
+    return 0 if all(c.status in ("PASS", "WARN") for c in res["checks"]) else 1
+
+
 def cmd_critique(args) -> int:
     snap = _load_snapshot(args.snapshot)
     issues, stats = critique(snap)
@@ -84,6 +114,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-render", action="store_true", help="只导出 SVG，不栅格化 PNG")
     p.add_argument("--rasterize-limit", type=int, default=None, help="最多栅格化多少页（调试用）")
     p.set_defaults(func=cmd_observe)
+
+    p = sub.add_parser("observe-pcb", help="用官方 CLI 打开工程副本，只读回读 PCB 图元、统计电源铜宽、检查覆铜与原生 DRC")
+    p.add_argument("--project", required=True, help=".eprj3 索引或工程目录")
+    p.add_argument("--out", required=True)
+    p.add_argument("--power-spec", action="append", default=[], help="NET:CURRENT:TEMP[:OZ[:LAYER]]，可重复")
+    p.set_defaults(func=cmd_observe_pcb)
 
     p = sub.add_parser("critique", help="对快照运行确定性评审规则")
     p.add_argument("--snapshot", required=True)

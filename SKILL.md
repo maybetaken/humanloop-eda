@@ -3,10 +3,10 @@ name: humanloop-eda
 description: 像工程师一样做 PCB/原理图：看→想→画→查→磨。用意图 golden 网表、EDA 回读/渲染、确定性评审、独立验证矩阵与局部事务修复来设计、复核和打磨嘉立创 EDA 工程，缺证据一律 BLOCKED，不把 DRC=0 当成设计通过。
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   status: beta
   stdlib_only: true
-  live_eda: "LCEDA-Pro >= 4.1.70 official CLI (headless half_offline); v0.1 只读观察"
+  live_eda: "LCEDA-Pro >= 4.1.70 official CLI (headless half_offline); 原理图/PCB 只读观察 + 副本原生覆铜已实测"
 ---
 
 # HumanLoop-EDA：五拍设计闭环
@@ -70,13 +70,26 @@ python3 -m humanloop observe --project "/path/to/Proj/Proj.eprj3" --out runs/rea
 
 每项都写清 `authority`（谁有资格下结论）与 `scope`（声明范围）。新增检查请同时更新 `docs/verification-matrix.md`。
 
-## 真实 EDA 写回（下一步，勿假装已支持）
+## 真实 PCB 观察与覆铜（v0.2）
 
-v0.1 的 `eda.py` **只读**。需要真实修改时，Agent 按下列事务执行，改完重新观察：
+```bash
+python3 -m humanloop observe-pcb --project "/path/to/Proj/Proj.eprj3" --out runs/pcb \
+  --power-spec "5V_SYS:4:10:1"    # 可选：NET:CURRENT:TEMP[:OZ[:LAYER]]
+```
+
+产出 `pcb_summary.json`（走线线宽分布、填充面积、覆铜）、`pcb_checks.json`（`V-PCB-DRC`、`V-POUR`、可选 `V-POWER-WIDTH`）。实测要点：
+
+- 图元坐标/线宽单位是 mil（×0.0254 得 mm）；层号 `1=TOP, 2=BOTTOM, 15=INNER_1, 16=INNER_2, 11=BOARD_OUTLINE`。
+- **Fill（多边形填充）≠ Pour（覆铜）**。粗电源铜可能只是填充；`V-POUR` 只看原生覆铜边框与覆铜结果。
+- 电源加粗优先级：关键电源/net tie 走线宽度按 IPC-2221 算需求（如 5A/10°C/1oz/外层 ≈ 2.76mm），用粗走线/填充/覆铜实现；不拿 0.254mm 细线冒充粗电源。`V-POWER-WIDTH` 只是"铜宽上界代理"，不是载流签核。
+- 覆铜配方与坑（实测）：`pcb_MathPolygon.createComplexPolygon([板框外轮廓])` → `pcb_PrimitivePour.create(net, layer, poly, "solid", false, 名称, 优先级, 10, false)` → **`rebuildAllCopperRegions()` 在 headless 返回 `[]` 不生效**；要 `const p = await eda.pcb_PrimitivePour.get(pourId); await p.rebuildCopperRegion();` → `pcb_Document.save()` → 关会话 → 新会话重开 `observe-pcb` 验证 `pours/poured/DRC`。详见 [`docs/eda-recipes.md`](docs/eda-recipes.md)。
+- 只对副本做修改；是否写回原工程由用户决定。真实布线目前不在 v0.2 自动能力里——需要布线时按下面"事务"逐批执行并用 `observe-pcb` + 原生 DRC 回归。
+
+## 真实 EDA 写回事务（v0.2 仅覆铜实测；其余按此执行）
 
 1. 确认当前会话绑定的是 `workdir/project_copy` 的副本；
-2. 记录修改前 `snapshot` 与改前哈希；
-3. 用官方 Source API 做**一个**局部改动（如 `updateNetLabel` 移动重叠标签、`component.update` 移动器件、`wire.add` 补一段线）；
-4. save（`sch_Document.save` / `pcb_Document.save`），等待异步刷新（约 1s 后读回）；
-5. 重新 `observe`：网表变了没？原生 ERC/DRC 有没有新 error？渲染图问题解决了吗？
-6. 任何回归 → 恢复副本到改前（或重开新副本重来）；成功才写进 `actions.json`。
+2. 记录修改前 `pcb_summary` / `snapshot` 与哈希；
+3. 用官方 API 做**一个**局部改动（如 `pcb_PrimitiveLine.create` 加一段粗线、`pcb_PrimitiveVia.create`、`pcb_PrimitivePour` 覆铜；原理图用 `updateNetLabel` / `component.update`）；
+4. `save()`，等待异步刷新（约 1s 后读回），然后**关会话、新会话重开副本**；
+5. 重新 `observe`：走线/过孔/填充/覆铜计数、原生 ERC/DRC、电源铜宽、渲染图（是否解决、有无新碰撞）；
+6. 任何回归 → 丢弃副本、从原工程重新复制；成功才写进 `actions.json` 与案例记录。

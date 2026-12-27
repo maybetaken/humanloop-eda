@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "check": "V-PCB-DRC",
+      "status": "PASS",
+      "summary": "原生 PCB DRC 0 条违规",
+      "authority": "嘉立创 EDA pcb_Drc.check(true,false,true)",
+      "scope": "declared",
+      "evidence": {
+        "violations": 0
+      }
+    },
+    {
+      "check": "V-POUR",
+      "status": "FAIL",
+      "summary": "板上没有任何覆铜（覆铜边框 0 个）",
+      "authority": "humanloop PCB 观察：pcb_PrimitivePour / pcb_PrimitivePoured",
+      "scope": "declared",
+      "evidence": {
+        "pours": 0,
+        "poured": 0
+      }
+    }
+  ]
+}
