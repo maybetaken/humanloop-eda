@@ -1,0 +1,1988 @@
+{
+  "counts": {
+    "lines": 2317,
+    "vias": 298,
+    "fills": 581,
+    "pours": 4,
+    "poured": 4
+  },
+  "lines_by_layer": {
+    "1": 1152,
+    "15": 528,
+    "16": 440,
+    "2": 197
+  },
+  "poured": [
+    {
+      "pour_primitive_id": "d875483193a6adff",
+      "layer": 1,
+      "net": "PI_GND",
+      "fill_islands": 240
+    },
+    {
+      "pour_primitive_id": "f7b1ec05a8bb1833",
+      "layer": 15,
+      "net": "PI_GND",
+      "fill_islands": 55
+    },
+    {
+      "pour_primitive_id": "4b26f19601f9682d",
+      "layer": 16,
+      "net": "PI_GND",
+      "fill_islands": 54
+    },
+    {
+      "pour_primitive_id": "a42416cf3818994f",
+      "layer": 2,
+      "net": "PI_GND",
+      "fill_islands": 51
+    }
+  ],
+  "nets": {
+    "PI_GND": {
+      "lines": {
+        "count": 392,
+        "length_mm": 567.81,
+        "widths_mm": {
+          "0.254": 504.7,
+          "0.300": 6.8,
+          "0.350": 56.3
+        }
+      },
+      "fills": {
+        "count": 183,
+        "area_mm2": 2979.5,
+        "unparsed_polygons": 0,
+        "by_layer": {
+          "2": {
+            "count": 123,
+            "max_bbox_short_mm": 12.5
+          },
+          "16": {
+            "count": 60,
+            "max_bbox_short_mm": 12.5
+          }
+        }
+      },
+      "vias": {
+        "count": 24,
+        "by_size_mm": {
+          "0.61/0.30mm": 24
+        }
+      },
+      "pours": [
+        {
+          "primitive_id": "d875483193a6adff",
+          "pour_primitive_id": "d875483193a6adff",
+          "layer": 1,
+          "name": "HL_PI_GND_L1",
+          "fill_method": "solid",
+          "has_poured": true
+        },
+        {
+          "primitive_id": "f7b1ec05a8bb1833",
+          "pour_primitive_id": "f7b1ec05a8bb1833",
+          "layer": 15,
+          "name": "HL_PI_GND_L15",
+          "fill_method": "solid",
+          "has_poured": true
+        },
+        {
+          "primitive_id": "4b26f19601f9682d",
+          "pour_primitive_id": "4b26f19601f9682d",
+          "layer": 16,
+          "name": "HL_PI_GND_L16",
+          "fill_method": "solid",
+          "has_poured": true
+        },
+        {
+          "primitive_id": "a42416cf3818994f",
+          "pour_primitive_id": "a42416cf3818994f",
+          "layer": 2,
+          "name": "HL_PI_GND_L2",
+          "fill_method": "solid",
+          "has_poured": true
+        }
+      ]
+    },
+    "RTC_VBAT": {
+      "lines": {
+        "count": 21,
+        "length_mm": 69.44,
+        "widths_mm": {
+          "0.254": 69.4
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "VIN_PROT": {
+      "lines": {
+        "count": 81,
+        "length_mm": 187.19,
+        "widths_mm": {
+          "0.152": 0.3,
+          "0.254": 178.2,
+          "0.800": 8.7
+        }
+      },
+      "fills": {
+        "count": 80,
+        "area_mm2": 542.0,
+        "unparsed_polygons": 0,
+        "by_layer": {
+          "16": {
+            "count": 21,
+            "max_bbox_short_mm": 8.0
+          },
+          "15": {
+            "count": 15,
+            "max_bbox_short_mm": 5.5
+          },
+          "1": {
+            "count": 27,
+            "max_bbox_short_mm": 5.0
+          },
+          "2": {
+            "count": 17,
+            "max_bbox_short_mm": 5.5
+          }
+        }
+      },
+      "vias": {
+        "count": 9,
+        "by_size_mm": {
+          "0.61/0.30mm": 8,
+          "0.60/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "5V_SYS": {
+      "lines": {
+        "count": 89,
+        "length_mm": 223.55,
+        "widths_mm": {
+          "0.254": 204.8,
+          "1.000": 9.8,
+          "1.200": 8.9
+        }
+      },
+      "fills": {
+        "count": 112,
+        "area_mm2": 1268.7,
+        "unparsed_polygons": 0,
+        "by_layer": {
+          "1": {
+            "count": 64,
+            "max_bbox_short_mm": 8.0
+          },
+          "15": {
+            "count": 38,
+            "max_bbox_short_mm": 8.0
+          },
+          "16": {
+            "count": 10,
+            "max_bbox_short_mm": 6.48
+          }
+        }
+      },
+      "vias": {
+        "count": 12,
+        "by_size_mm": {
+          "0.61/0.30mm": 11,
+          "0.60/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "SW_BUCK": {
+      "lines": {
+        "count": 14,
+        "length_mm": 77.65,
+        "widths_mm": {
+          "0.254": 77.7
+        }
+      },
+      "fills": {
+        "count": 36,
+        "area_mm2": 265.8,
+        "unparsed_polygons": 0,
+        "by_layer": {
+          "16": {
+            "count": 21,
+            "max_bbox_short_mm": 7.5
+          },
+          "15": {
+            "count": 7,
+            "max_bbox_short_mm": 4.5
+          },
+          "1": {
+            "count": 3,
+            "max_bbox_short_mm": 3.5
+          },
+          "2": {
+            "count": 5,
+            "max_bbox_short_mm": 2.0
+          }
+        }
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 3,
+          "0.60/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "CBOOT": {
+      "lines": {
+        "count": 6,
+        "length_mm": 21.69,
+        "widths_mm": {
+          "0.254": 21.7
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "VCC_BUCK": {
+      "lines": {
+        "count": 7,
+        "length_mm": 23.08,
+        "widths_mm": {
+          "0.254": 23.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "FF_NODE": {
+      "lines": {
+        "count": 11,
+        "length_mm": 55.17,
+        "widths_mm": {
+          "0.254": 55.2
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "VIN_SOLAR": {
+      "lines": {
+        "count": 33,
+        "length_mm": 110.22,
+        "widths_mm": {
+          "0.254": 110.2
+        }
+      },
+      "fills": {
+        "count": 49,
+        "area_mm2": 204.4,
+        "unparsed_polygons": 0,
+        "by_layer": {
+          "16": {
+            "count": 18,
+            "max_bbox_short_mm": 2.3
+          },
+          "15": {
+            "count": 16,
+            "max_bbox_short_mm": 2.68
+          },
+          "1": {
+            "count": 14,
+            "max_bbox_short_mm": 2.5
+          },
+          "2": {
+            "count": 1,
+            "max_bbox_short_mm": 1.5
+          }
+        }
+      },
+      "vias": {
+        "count": 6,
+        "by_size_mm": {
+          "0.61/0.30mm": 6
+        }
+      },
+      "pours": []
+    },
+    "VCAP_IDEAL": {
+      "lines": {
+        "count": 6,
+        "length_mm": 21.23,
+        "widths_mm": {
+          "0.254": 21.2
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "5V_DISPLAY": {
+      "lines": {
+        "count": 17,
+        "length_mm": 60.49,
+        "widths_mm": {
+          "0.254": 60.5
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "5V_LOGIC": {
+      "lines": {
+        "count": 97,
+        "length_mm": 210.81,
+        "widths_mm": {
+          "0.254": 210.8
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 12,
+        "by_size_mm": {
+          "0.61/0.30mm": 12
+        }
+      },
+      "pours": []
+    },
+    "3V3_LOGIC": {
+      "lines": {
+        "count": 137,
+        "length_mm": 240.12,
+        "widths_mm": {
+          "0.254": 240.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 12,
+        "by_size_mm": {
+          "0.61/0.30mm": 12
+        }
+      },
+      "pours": []
+    },
+    "Y10_A": {
+      "lines": {
+        "count": 19,
+        "length_mm": 83.24,
+        "widths_mm": {
+          "0.254": 83.2
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 7,
+        "by_size_mm": {
+          "0.61/0.30mm": 7
+        }
+      },
+      "pours": []
+    },
+    "Y10_B": {
+      "lines": {
+        "count": 17,
+        "length_mm": 68.15,
+        "widths_mm": {
+          "0.254": 68.2
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "GND_CAN": {
+      "lines": {
+        "count": 74,
+        "length_mm": 170.32,
+        "widths_mm": {
+          "0.254": 170.3
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 6,
+        "by_size_mm": {
+          "0.61/0.30mm": 6
+        }
+      },
+      "pours": []
+    },
+    "VISO_CAN1": {
+      "lines": {
+        "count": 20,
+        "length_mm": 96.3,
+        "widths_mm": {
+          "0.254": 96.3
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 5,
+        "by_size_mm": {
+          "0.61/0.30mm": 5
+        }
+      },
+      "pours": []
+    },
+    "VISOIN_CAN1": {
+      "lines": {
+        "count": 12,
+        "length_mm": 71.98,
+        "widths_mm": {
+          "0.254": 72.0
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "Y11_A": {
+      "lines": {
+        "count": 28,
+        "length_mm": 88.02,
+        "widths_mm": {
+          "0.254": 88.0
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "Y11_B": {
+      "lines": {
+        "count": 22,
+        "length_mm": 72.96,
+        "widths_mm": {
+          "0.254": 73.0
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "VISO_CAN2": {
+      "lines": {
+        "count": 23,
+        "length_mm": 80.06,
+        "widths_mm": {
+          "0.254": 80.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 5,
+        "by_size_mm": {
+          "0.61/0.30mm": 5
+        }
+      },
+      "pours": []
+    },
+    "VISOIN_CAN2": {
+      "lines": {
+        "count": 13,
+        "length_mm": 64.99,
+        "widths_mm": {
+          "0.254": 65.0
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "GND_485": {
+      "lines": {
+        "count": 102,
+        "length_mm": 192.71,
+        "widths_mm": {
+          "0.191": 0.4,
+          "0.254": 192.3
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 9,
+        "by_size_mm": {
+          "0.61/0.30mm": 9
+        }
+      },
+      "pours": []
+    },
+    "VISO_485_1": {
+      "lines": {
+        "count": 26,
+        "length_mm": 57.44,
+        "widths_mm": {
+          "0.254": 57.4
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "VISO_485_2": {
+      "lines": {
+        "count": 30,
+        "length_mm": 70.27,
+        "widths_mm": {
+          "0.254": 70.3
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "VISO_485_3": {
+      "lines": {
+        "count": 33,
+        "length_mm": 106.83,
+        "widths_mm": {
+          "0.254": 106.8
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 5,
+        "by_size_mm": {
+          "0.61/0.30mm": 5
+        }
+      },
+      "pours": []
+    },
+    "CAN1H": {
+      "lines": {
+        "count": 29,
+        "length_mm": 145.86,
+        "widths_mm": {
+          "0.254": 145.9
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "CAN1L": {
+      "lines": {
+        "count": 29,
+        "length_mm": 131.24,
+        "widths_mm": {
+          "0.254": 131.2
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "CAN2H": {
+      "lines": {
+        "count": 15,
+        "length_mm": 90.99,
+        "widths_mm": {
+          "0.254": 91.0
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "CAN2L": {
+      "lines": {
+        "count": 21,
+        "length_mm": 83.08,
+        "widths_mm": {
+          "0.254": 83.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "RS485_1_B": {
+      "lines": {
+        "count": 18,
+        "length_mm": 87.94,
+        "widths_mm": {
+          "0.254": 87.9
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "RS485_1_A": {
+      "lines": {
+        "count": 26,
+        "length_mm": 109.06,
+        "widths_mm": {
+          "0.254": 109.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "RS485_2_B": {
+      "lines": {
+        "count": 31,
+        "length_mm": 120.44,
+        "widths_mm": {
+          "0.254": 120.4
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 7,
+        "by_size_mm": {
+          "0.61/0.30mm": 7
+        }
+      },
+      "pours": []
+    },
+    "RS485_2_A": {
+      "lines": {
+        "count": 28,
+        "length_mm": 94.94,
+        "widths_mm": {
+          "0.254": 94.9
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "RS485_3_B": {
+      "lines": {
+        "count": 24,
+        "length_mm": 123.85,
+        "widths_mm": {
+          "0.254": 123.9
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "RS485_3_A": {
+      "lines": {
+        "count": 29,
+        "length_mm": 116.05,
+        "widths_mm": {
+          "0.254": 116.0
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "VIN_SOLAR_RAW": {
+      "lines": {
+        "count": 11,
+        "length_mm": 93.4,
+        "widths_mm": {
+          "0.254": 93.4
+        }
+      },
+      "fills": {
+        "count": 116,
+        "area_mm2": 811.2,
+        "unparsed_polygons": 0,
+        "by_layer": {
+          "15": {
+            "count": 61,
+            "max_bbox_short_mm": 5.2
+          },
+          "16": {
+            "count": 26,
+            "max_bbox_short_mm": 7.25
+          },
+          "1": {
+            "count": 15,
+            "max_bbox_short_mm": 2.0
+          },
+          "2": {
+            "count": 14,
+            "max_bbox_short_mm": 2.0
+          }
+        }
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 1,
+          "0.60/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "5V_PI": {
+      "lines": {
+        "count": 2,
+        "length_mm": 1.19,
+        "widths_mm": {
+          "0.254": 1.2
+        }
+      },
+      "fills": {
+        "count": 5,
+        "area_mm2": 70.9,
+        "unparsed_polygons": 0,
+        "by_layer": {
+          "1": {
+            "count": 2,
+            "max_bbox_short_mm": 0.95
+          },
+          "2": {
+            "count": 3,
+            "max_bbox_short_mm": 4.88
+          }
+        }
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.60/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "I2C1_SDA": {
+      "lines": {
+        "count": 22,
+        "length_mm": 125.24,
+        "widths_mm": {
+          "0.254": 125.2
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 3,
+          "0.60/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "I2C1_SCL": {
+      "lines": {
+        "count": 21,
+        "length_mm": 109.1,
+        "widths_mm": {
+          "0.254": 109.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "RS485_1_TX": {
+      "lines": {
+        "count": 9,
+        "length_mm": 48.67,
+        "widths_mm": {
+          "0.254": 48.7
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 1,
+        "by_size_mm": {
+          "0.61/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "RS485_3_DE": {
+      "lines": {
+        "count": 38,
+        "length_mm": 101.23,
+        "widths_mm": {
+          "0.191": 0.9,
+          "0.254": 100.4
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "CAN2_CS": {
+      "lines": {
+        "count": 23,
+        "length_mm": 92.27,
+        "widths_mm": {
+          "0.254": 92.3
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 2,
+          "0.60/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "CAN1_CS": {
+      "lines": {
+        "count": 23,
+        "length_mm": 62.27,
+        "widths_mm": {
+          "0.254": 62.3
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "CAN1_INT": {
+      "lines": {
+        "count": 25,
+        "length_mm": 96.15,
+        "widths_mm": {
+          "0.254": 96.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 1,
+        "by_size_mm": {
+          "0.61/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "CAN2_INT": {
+      "lines": {
+        "count": 33,
+        "length_mm": 101.49,
+        "widths_mm": {
+          "0.254": 101.5
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "RTC_INT": {
+      "lines": {
+        "count": 21,
+        "length_mm": 94.26,
+        "widths_mm": {
+          "0.254": 94.3
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "RS485_2_RX": {
+      "lines": {
+        "count": 8,
+        "length_mm": 25.97,
+        "widths_mm": {
+          "0.254": 26.0
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 1,
+        "by_size_mm": {
+          "0.61/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "PWR_GOOD": {
+      "lines": {
+        "count": 25,
+        "length_mm": 92.29,
+        "widths_mm": {
+          "0.254": 92.3
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "RS485_2_DE": {
+      "lines": {
+        "count": 26,
+        "length_mm": 82.68,
+        "widths_mm": {
+          "0.254": 82.7
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "RS485_2_TX": {
+      "lines": {
+        "count": 11,
+        "length_mm": 25.6,
+        "widths_mm": {
+          "0.254": 25.6
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 1,
+        "by_size_mm": {
+          "0.61/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "RS485_1_DE": {
+      "lines": {
+        "count": 27,
+        "length_mm": 80.09,
+        "widths_mm": {
+          "0.254": 80.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "RS485_1_RX": {
+      "lines": {
+        "count": 13,
+        "length_mm": 37.96,
+        "widths_mm": {
+          "0.254": 38.0
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 1,
+        "by_size_mm": {
+          "0.61/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "RS485_3_TX": {
+      "lines": {
+        "count": 14,
+        "length_mm": 38.99,
+        "widths_mm": {
+          "0.254": 39.0
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 1,
+        "by_size_mm": {
+          "0.61/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "RS485_3_RX": {
+      "lines": {
+        "count": 15,
+        "length_mm": 41.62,
+        "widths_mm": {
+          "0.254": 41.6
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 1,
+          "0.60/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "SPI1_MISO": {
+      "lines": {
+        "count": 9,
+        "length_mm": 16.86,
+        "widths_mm": {
+          "0.254": 16.9
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 0,
+        "by_size_mm": {}
+      },
+      "pours": []
+    },
+    "SPI1_MOSI": {
+      "lines": {
+        "count": 14,
+        "length_mm": 25.61,
+        "widths_mm": {
+          "0.254": 25.6
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 0,
+        "by_size_mm": {}
+      },
+      "pours": []
+    },
+    "SPI1_SCLK": {
+      "lines": {
+        "count": 13,
+        "length_mm": 20.72,
+        "widths_mm": {
+          "0.254": 20.7
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 1,
+        "by_size_mm": {
+          "0.61/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "PI_DEBUG_RXD": {
+      "lines": {
+        "count": 14,
+        "length_mm": 48.0,
+        "widths_mm": {
+          "0.254": 48.0
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "PI_DEBUG_TXD": {
+      "lines": {
+        "count": 14,
+        "length_mm": 52.46,
+        "widths_mm": {
+          "0.254": 52.5
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "DEBUG_TTL_TX": {
+      "lines": {
+        "count": 7,
+        "length_mm": 27.4,
+        "widths_mm": {
+          "0.254": 27.4
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 0,
+        "by_size_mm": {}
+      },
+      "pours": []
+    },
+    "DEBUG_TTL_RX": {
+      "lines": {
+        "count": 7,
+        "length_mm": 27.26,
+        "widths_mm": {
+          "0.254": 27.3
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 1,
+        "by_size_mm": {
+          "0.61/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "GATE_Q1": {
+      "lines": {
+        "count": 13,
+        "length_mm": 56.11,
+        "widths_mm": {
+          "0.254": 56.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "FB_BUCK": {
+      "lines": {
+        "count": 25,
+        "length_mm": 57.96,
+        "widths_mm": {
+          "0.254": 58.0
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "EN_BUCK": {
+      "lines": {
+        "count": 15,
+        "length_mm": 51.14,
+        "widths_mm": {
+          "0.254": 51.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "ISET_DISPLAY": {
+      "lines": {
+        "count": 9,
+        "length_mm": 22.52,
+        "widths_mm": {
+          "0.254": 22.5
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "ISET_LOGIC": {
+      "lines": {
+        "count": 20,
+        "length_mm": 97.2,
+        "widths_mm": {
+          "0.254": 97.2
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "RS485_1_RE_N": {
+      "lines": {
+        "count": 13,
+        "length_mm": 46.09,
+        "widths_mm": {
+          "0.254": 46.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "RS485_2_RE_N": {
+      "lines": {
+        "count": 23,
+        "length_mm": 64.87,
+        "widths_mm": {
+          "0.254": 64.9
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "RS485_3_RE_N": {
+      "lines": {
+        "count": 14,
+        "length_mm": 39.57,
+        "widths_mm": {
+          "0.254": 39.6
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "TP_CAN1_CLKO": {
+      "lines": {
+        "count": 13,
+        "length_mm": 75.98,
+        "widths_mm": {
+          "0.254": 76.0
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "TP_CAN1_INT1": {
+      "lines": {
+        "count": 10,
+        "length_mm": 83.08,
+        "widths_mm": {
+          "0.254": 83.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "TP_CAN1_INT0": {
+      "lines": {
+        "count": 15,
+        "length_mm": 83.47,
+        "widths_mm": {
+          "0.254": 83.5
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "TP_CAN2_CLKO": {
+      "lines": {
+        "count": 15,
+        "length_mm": 85.56,
+        "widths_mm": {
+          "0.254": 85.6
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "TP_CAN2_INT1": {
+      "lines": {
+        "count": 22,
+        "length_mm": 134.63,
+        "widths_mm": {
+          "0.254": 134.6
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "TP_CAN2_INT0": {
+      "lines": {
+        "count": 23,
+        "length_mm": 153.91,
+        "widths_mm": {
+          "0.254": 153.9
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 1,
+        "by_size_mm": {
+          "0.61/0.30mm": 1
+        }
+      },
+      "pours": []
+    },
+    "TP_RTC_32KHZ": {
+      "lines": {
+        "count": 17,
+        "length_mm": 57.35,
+        "widths_mm": {
+          "0.254": 57.4
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 3,
+        "by_size_mm": {
+          "0.61/0.30mm": 3
+        }
+      },
+      "pours": []
+    },
+    "TP_RTC_RST": {
+      "lines": {
+        "count": 16,
+        "length_mm": 63.22,
+        "widths_mm": {
+          "0.254": 63.2
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 4,
+        "by_size_mm": {
+          "0.61/0.30mm": 4
+        }
+      },
+      "pours": []
+    },
+    "CAN1_RXD": {
+      "lines": {
+        "count": 11,
+        "length_mm": 26.27,
+        "widths_mm": {
+          "0.254": 26.3
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "CAN1_TXD": {
+      "lines": {
+        "count": 6,
+        "length_mm": 23.79,
+        "widths_mm": {
+          "0.254": 23.8
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "CAN2_RXD": {
+      "lines": {
+        "count": 6,
+        "length_mm": 22.08,
+        "widths_mm": {
+          "0.254": 22.1
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    },
+    "CAN2_TXD": {
+      "lines": {
+        "count": 6,
+        "length_mm": 23.32,
+        "widths_mm": {
+          "0.254": 23.3
+        }
+      },
+      "fills": {
+        "count": 0,
+        "area_mm2": 0.0,
+        "unparsed_polygons": 0,
+        "by_layer": {}
+      },
+      "vias": {
+        "count": 2,
+        "by_size_mm": {
+          "0.61/0.30mm": 2
+        }
+      },
+      "pours": []
+    }
+  }
+}

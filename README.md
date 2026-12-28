@@ -5,7 +5,7 @@
 不是"生成一段 API 调用然后祈祷 DRC 通过"，而是一个带眼睛、有意图、会局部返工、用多种独立见证互相验证的 PCB 设计闭环。
 `#嘉立创EDA AI生态热身赛`
 
-> 状态：v0.2（2026-12-27）。离线五拍闭环、确定性评审、验证矩阵、真实 EDA 只读回读（原理图 + PCB 图元/铜宽/覆铜/DRC）已跑通；真实副本上已完成一次**原生覆铜**并经重开会话验证（`V-POUR` 由 FAIL→PASS，原生 DRC 仍 0 违规）。真实写回修复、自研布线器、多模型评审见[路线](#路线与未完成项)。
+> 状态：v0.3（2026-12-28）。离线五拍闭环、确定性评审、验证矩阵、真实 EDA 只读回读（原理图 + PCB 图元/铜宽/覆铜/DRC）已跑通；真实副本上已完成**四层 PI_GND 原生覆铜**与**自研网格 A* 电源干线布线**（VIN_PROT 0.8mm、5V_SYS 1.2mm/1.0mm），保存重开会话后 `V-PCB-DRC`/`V-POUR` PASS、原生 DRC 0 违规。未写回原工程、未做多模型评审，见[路线](#路线与未完成项)。
 
 ---
 
@@ -64,8 +64,7 @@
 仅需 Python 3.9+ 标准库；实时 EDA 功能另需本机安装嘉立创 EDA 专业版 ≥ 4.1.70。
 
 ```bash
-git clone https://github.com/maybetaken/humanloop-eda.git
-cd humanloop-eda
+cd humanloop-eda   # 进入本仓库目录
 
 # 1) 跑通离线五拍闭环示例（带缺陷快照 → 2 轮收敛 FROZEN）
 python3 -m humanloop run \
@@ -74,7 +73,7 @@ python3 -m humanloop run \
   --out runs/led_5v
 cat runs/led_5v/summary.md
 
-# 2) 运行全部自动化测试（4 个案例文件，28 项测试）
+# 2) 运行全部自动化测试（5 个案例文件，37 项测试）
 python3 -m unittest discover -s tests -t . -v
 
 # 3) 真实 EDA 只读观察·原理图（会复制工程再打开副本，不碰原工程）
@@ -88,7 +87,7 @@ python3 -m humanloop observe-pcb \
 
 实时观察需要能启动嘉立创 EDA 桌面端；可用环境变量 `LCEDA_PRO_EXE` 指定 CLI 可执行文件路径。官方 CLI 的实测坑与"原生覆铜配方"见 [`docs/eda-recipes.md`](docs/eda-recipes.md)。
 
-## 四个可运行测试案例
+## 五个可运行测试案例
 
 | 案例 | 文件 | 运行命令 | 预期结果 |
 |---|---|---|---|
@@ -96,6 +95,7 @@ python3 -m humanloop observe-pcb \
 | **B 缺陷注入** | `tests/test_case_b_fault_injection.py` | `python3 -m unittest tests.test_case_b_fault_injection -v` | 8 项通过：错网络、漏连 NC、LED 反接、悬空网络、文字重叠、文字出框、位号重复等 7 类注入缺陷全部被抓住，缺陷逃逸率 0 |
 | **C 验证矩阵** | `tests/test_case_c_verification_matrix.py` | `python3 -m unittest tests.test_case_c_verification_matrix -v` | 9 项通过：IPC-2221 线宽参考值（1A/10°C/1oz/外层 ≈ 0.300mm、3A ≈ 1.367mm）；ampacity FAIL/PASS/WARN/BLOCKED 四态；缺证据永远 BLOCKED；未声明的未知 required 检查阻断；原生 warning 不等于 PASS；UART TX/RX 互换被 golden 比对抓住；EDA 网表归一化（空网络/NC → 未连接）；SVG 文字解析与版式规则 |
 | **D PCB 观察与覆铜检查** | `tests/test_case_d_pcb_checks.py` | `python3 -m unittest tests.test_case_d_pcb_checks -v` | 7 项通过：mil→mm 与多边形面积（含 ARC 时拒绝瞎算）；线宽分布/填充面积汇总；DRC 回执 PASS/FAIL/BLOCKED；覆铜 0 边框 / 有边框无铜皮 / 有填充岛三态；电源铜宽代理 5A→需 2.76mm，7.62mm 填充 PASS、0.254mm 细线 FAIL、余量<20% WARN、无铜 BLOCKED |
+| **E 自研布线器** | `tests/test_case_e_router.py` | `python3 -m unittest tests.test_case_e_router -v` | 11 项通过：直线布线端点精确；墙迫使换层并打过孔；窄通道宽度上限（细线过/粗线不过）；板框边界；终点被堵给出原因；目标网络自己的铜不算障碍；回归——粗线贴长墙必须被挡、顶层铜挡过孔但不挡内层走线等 |
 
 注：Case A 的 `examples/led_5v` 是**离线逻辑演示**（合成快照，不含真实 EDA 检查回执），所以其 intent 没把原生 ERC/DRC 列为 required；真实流程必须把它们列入 `verification.required`，见 [`SKILL.md`](SKILL.md)。
 
@@ -119,8 +119,21 @@ python3 -m humanloop observe-pcb \
 - 在一份**工作副本**上新建底层 PI_GND 实心覆铜 → `rebuildCopperRegion()` 生成 **51 个填充岛** → 保存 → **新会话重开**验证：
   `POUR 0→1`、`POURED 0→1`、lines/vias/fills 计数未变、原生 DRC **仍 0 违规**、`V-POUR` **FAIL→PASS**。
 - 实测坑：`rebuildAllCopperRegions()` 在 headless 返回 `[]` 且不生成铜皮；必须对单个 pour 调 `rebuildCopperRegion()`。
+- 把 PI_GND 覆铜扩到 **L1/L15/L16/L2 四层**（填充岛 240/55/54/51，共 400）后，重开会话验证：`pours/poured 4/4`、原生 DRC **0 违规**、`V-POUR` PASS。
 
-证据：[`docs/cases/pcb-live.md`](docs/cases/pcb-live.md)（含真实数据与改前/改后检查 JSON）、配方：[`docs/eda-recipes.md`](docs/eda-recipes.md)。原工程未被本流程修改；覆铜只落在工作副本。
+### 真实 PCB：自研布线器落板并 DRC 回归
+
+`humanloop/router.py`（纯标准库单网络多层网格 A*，带线宽/净空/过孔代价/同网孔距）在副本上对同网络电源过孔试布，剔除穿越 MIPI 开窗的候选后落板 3 条：
+
+| 路线 | 网络 | 线宽 | 长度 | 新过孔 |
+|---|---|---:|---:|---:|
+| A | VIN_PROT | 0.8mm | 8.71mm | 1 |
+| B | 5V_SYS | 1.2mm | 8.89mm | 1 |
+| C | 5V_SYS | 1.0mm | 9.84mm | 0 |
+
+写 21 段线 + 2 个过孔 → 重建全部 4 个覆铜 → 保存 → **全新会话重开**：`lines 2288→2317`（EDA 在相交处自动分段）、`vias 296→298`、`fills 581` 不变、**原生 DRC 0 违规**、`V-PCB-DRC`/`V-POUR` PASS。调试期间 DRC 抓到并修掉 3 个真实 bug：粗线障碍框扩错、过孔漏查顶层/底层铜、同网过孔孔距，均已写成回归测试。
+
+证据：[`docs/cases/pcb-live.md`](docs/cases/pcb-live.md)（含真实数据与改前/改后检查 JSON、`router_routes.json`）、配方：[`docs/eda-recipes.md`](docs/eda-recipes.md)。原工程未被本流程修改；覆铜与布线只落在工作副本。
 
 ## 仓库结构
 
@@ -134,11 +147,12 @@ humanloop/
   actor.py      事务化局部编辑 + 按意图/问题生成最小修复
   loop.py       五拍控制器、证据落盘、中文报告
   eda.py        LCEDA-Pro 官方 CLI 适配（只读观察：网表/SVG/PNG/ERC/DRC）
-  eda_pcb.py    官方 CLI 的 PCB 只读观察（走线/过孔/填充/覆铜/板框/DRC）
+  eda_pcb.py    官方 CLI 的 PCB 只读观察（走线/过孔/填充/覆铜/板框/焊盘/DRC）
   pcb.py        PCB 铜宽统计 + V-PCB-DRC / V-POUR / V-POWER-WIDTH 检查
+  router.py     自研单网络多层网格 A* 布线器（纯标准库；障碍来自真实 PCB 回读）
   __main__.py   run / observe / observe-pcb / critique / verify
 examples/led_5v/          离线闭环示例：意图 + 带缺陷快照
-tests/                    4 个案例 + 实时 EDA 冒烟脚本
+tests/                    5 个案例 + 实时 EDA 冒烟脚本
 docs/                     验证矩阵、EDA 实测配方、真实 EDA 实测记录（原理图 + PCB）
 SKILL.md                  给 AI Agent 的执行手册（Skill）
 ```
@@ -156,7 +170,8 @@ SKILL.md                  给 AI Agent 的执行手册（Skill）
 | 真实 PCB 只读观察（走线/过孔/填充/覆铜/板框/铜宽/原生 DRC） | ✅ v0.2 已实测 | `docs/cases/pcb-live.md`、Case D |
 | 原生覆铜（副本） | ✅ 已实测 | 底层 PI_GND 实心覆铜 51 个填充岛；重开会话后 `V-POUR` PASS、DRC 0 |
 | **真实 EDA 写回修复闭环**（编辑→保存→重开→回读→重渲染→复验） | 🟡 部分 | 覆铜创建 + 重开复验已实测；修改走线/标签/器件并经循环封存未做 |
-| **自研布线器**（多图层 A*、电源线粗、避让已有铜、结果经 EDA DRC 回归） | ⬜ 下一步 | 当前仓库不包含；板子的宽电源干线重布由并行工作处理，本仓库未声称完成 |
+| **自研布线器**（单网络多层 A*、电源线粗、避让已有铜、结果经 EDA DRC 回归） | ✅ v0.3（副本） | 在副本上布了 VIN_PROT 0.8mm + 5V_SYS 1.2/1.0mm，重开 DRC 0；仅内层 L15/L16、只支持同网过孔端点、MIPI 开窗靠候选剔除、不是整板自动布线 |
+| 整板自研布线 / 顶层底层走线 / 精确盘形避让 / 开窗几何内核 | ⬜ 下一步 | 见 Case E 与 `docs/cases/pcb-live.md` 边界 |
 | 更大的真实意图 golden 表 | ⬜ 下一步 | 目前真实案例只跑了观察/评审，未做 `V-INTENT-NETLIST` 全板比对 |
 | ngspice 子电路仿真、热/机械/3D 见证 | ⬜ 计划 | 见验证矩阵 |
 | 另一双眼睛：跨模型评审器 + 多模型兼容性记录 | ⬜ 计划 | 同一版本、同一测试集，实测通过才计数 |
@@ -165,9 +180,3 @@ SKILL.md                  给 AI Agent 的执行手册（Skill）
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。
-
-## 参赛说明
-
-- 参赛话题：`#嘉立创EDA AI生态热身赛`
-- 赛道：AI Agent 赛道（Workflow / Skill）
-- 本项目为赛事期间（2026-12-27）新立项的独立仓库；开发过程与后续迭代保留在本仓库的提交记录中。

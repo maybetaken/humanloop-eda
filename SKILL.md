@@ -3,7 +3,7 @@ name: humanloop-eda
 description: 像工程师一样做 PCB/原理图：看→想→画→查→磨。用意图 golden 网表、EDA 回读/渲染、确定性评审、独立验证矩阵与局部事务修复来设计、复核和打磨嘉立创 EDA 工程，缺证据一律 BLOCKED，不把 DRC=0 当成设计通过。
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   status: beta
   stdlib_only: true
   live_eda: "LCEDA-Pro >= 4.1.70 official CLI (headless half_offline); 原理图/PCB 只读观察 + 副本原生覆铜已实测"
@@ -83,7 +83,16 @@ python3 -m humanloop observe-pcb --project "/path/to/Proj/Proj.eprj3" --out runs
 - **Fill（多边形填充）≠ Pour（覆铜）**。粗电源铜可能只是填充；`V-POUR` 只看原生覆铜边框与覆铜结果。
 - 电源加粗优先级：关键电源/net tie 走线宽度按 IPC-2221 算需求（如 5A/10°C/1oz/外层 ≈ 2.76mm），用粗走线/填充/覆铜实现；不拿 0.254mm 细线冒充粗电源。`V-POWER-WIDTH` 只是"铜宽上界代理"，不是载流签核。
 - 覆铜配方与坑（实测）：`pcb_MathPolygon.createComplexPolygon([板框外轮廓])` → `pcb_PrimitivePour.create(net, layer, poly, "solid", false, 名称, 优先级, 10, false)` → **`rebuildAllCopperRegions()` 在 headless 返回 `[]` 不生效**；要 `const p = await eda.pcb_PrimitivePour.get(pourId); await p.rebuildCopperRegion();` → `pcb_Document.save()` → 关会话 → 新会话重开 `observe-pcb` 验证 `pours/poured/DRC`。详见 [`docs/eda-recipes.md`](docs/eda-recipes.md)。
-- 只对副本做修改；是否写回原工程由用户决定。真实布线目前不在 v0.2 自动能力里——需要布线时按下面"事务"逐批执行并用 `observe-pcb` + 原生 DRC 回归。
+- 只对副本做修改；是否写回原工程由用户决定。
+
+## 自研布线（v0.3，`humanloop/router.py`）
+
+- 纯标准库单网络多层网格 A*：8 邻域 + 对角防穿墙、换层过孔代价、按线宽给障碍余量、RDP 拉直且拉直后仍要无阻挡。
+- 输入真实回读：`state_to_obstacles(state, net, router, trace_width_mm)` 用走线/过孔/多边形填充/通孔焊盘（仅 layer 12，保守圆）作障碍；目标网络自己的铜不算障碍，但同网络已有过孔只对"新过孔"设孔到孔禁区。
+- 关键规则：**过孔贯穿所有铜层**——顶/底层（L1/L2）的其它网络铜也要挡过孔，只是不挡内层走线；漏了就会在 DRC 上看到 Track to Via / Fill Region to Via。
+- 写回：`pcb_PrimitiveLine.create(net, layer, x1*MM, y1*MM, x2*MM, y2*MM, w*MM, false)`（`MM=39.37007874015748`）、`pcb_PrimitiveVia.create(net, x*MM, y*MM, hole*MM, dia*MM)`；EDA 会在与已有铜相交处自动分段，不能拿请求段数当实际段数。
+- 写完必须重建覆铜（`get(id).rebuildCopperRegion()` 每个 pour 一次），再 `save()`、关会话、新会话 `observe-pcb`，确认 `V-PCB-DRC` PASS 且计数合理。
+- 能力边界：只支持同网络过孔/点端点；只在指定铜层（实测内层 L15/L16）；开窗/挖槽靠候选坐标剔除；通孔焊盘用保守圆；不是整板自动布线。实测落板：VIN_PROT 0.8mm、5V_SYS 1.2mm/1.0mm，重开 DRC 0（见 `docs/cases/pcb-live.md`）。
 
 ## 真实 EDA 写回事务（v0.2 仅覆铜实测；其余按此执行）
 

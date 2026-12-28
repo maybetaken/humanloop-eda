@@ -67,3 +67,16 @@ const pourId = pour.getState_PrimitiveId();
 2. 小批量写入（一个网络或一个区域）；写后 `save()`，等 1–2s 让 Source/网表异步刷新。
 3. 关闭会话 → 新会话重开副本 → 重新跑只读观察（`humanloop observe-pcb`）与原生 DRC；对比改前计数与 DRC。
 4. 任何回归（DRC 非 0、走线/网络计数异常、连接消失）→ 丢弃该副本，从原工程重新复制，不覆盖原工程。
+
+
+## 写线、过孔与覆铜重建（自研布线落板用，实测）
+
+```js
+const MM = 39.37007874015748; // mm -> 内部 mil
+await eda.pcb_PrimitiveLine.create(net, layer, x1*MM, y1*MM, x2*MM, y2*MM, widthMM*MM, false);
+await eda.pcb_PrimitiveVia.create(net, x*MM, y*MM, holeMM*MM, diaMM*MM);
+```
+
+- 实测：请求 21 段线在写入后 `getAll()` 常变成更多段（EDA 在与已有同网铜相交处自动分割），不要拿段数核对。
+- 加完线/孔后，板上已有覆铜不会自动避让；必须对每个 pour 调 `get(id).rebuildCopperRegion()`，再 `save()`，关会话重开跑 `pcb_Drc.check(true,false,true)`。
+- 自研布线器踩过的三个 DRC 坑（都已写回归测试）：粗线障碍框要按走线余量扩（不是过孔余量）；过孔要查顶/底层铜；同网已有过孔仍要满足孔到孔 0.3mm。

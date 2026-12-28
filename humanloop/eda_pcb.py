@@ -27,6 +27,7 @@ _PCB_QUERIES = {
     "pours": "return await eda.pcb_PrimitivePour.getAll();",
     "poured": "return await eda.pcb_PrimitivePoured.getAll();",
     "polylines": "return await eda.pcb_PrimitivePolyline.getAll();",
+    "pads": "return await eda.pcb_PrimitivePad.getAll();",
     "nets": "return await eda.pcb_Net.getAllNetsName();",
     "drc": "const r = await eda.pcb_Drc.check(true, false, true); return Array.isArray(r) ? r : null;",
 }

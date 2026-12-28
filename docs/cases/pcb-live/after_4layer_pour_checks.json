@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "check": "V-PCB-DRC",
+      "status": "PASS",
+      "summary": "原生 PCB DRC 0 条违规",
+      "authority": "嘉立创 EDA pcb_Drc.check(true,false,true)",
+      "scope": "declared",
+      "evidence": {
+        "violations": 0
+      }
+    },
+    {
+      "check": "V-POUR",
+      "status": "PASS",
+      "summary": "4 个覆铜边框已生成铜皮（共 400 个填充岛）",
+      "authority": "humanloop PCB 观察：pcb_PrimitivePour / pcb_PrimitivePoured",
+      "scope": "declared",
+      "evidence": {
+        "pours": 4,
+        "poured": 4,
+        "rows": [
+          {
+            "id": "e9e2ae00088198c1",
+            "net": "PI_GND",
+            "layer": 1,
+            "name": "HL_PI_GND_L1",
+            "fill_islands": 240
+          },
+          {
+            "id": "74860014873e16e1",
+            "net": "PI_GND",
+            "layer": 15,
+            "name": "HL_PI_GND_L15",
+            "fill_islands": 55
+          },
+          {
+            "id": "c644b799c6f321e6",
+            "net": "PI_GND",
+            "layer": 16,
+            "name": "HL_PI_GND_L16",
+            "fill_islands": 54
+          },
+          {
+            "id": "42adfd18b78fc01c",
+            "net": "PI_GND",
+            "layer": 2,
+            "name": "HL_PI_GND_L2",
+            "fill_islands": 51
+          }
+        ]
+      }
+    }
+  ]
+}
