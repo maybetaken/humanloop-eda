@@ -140,3 +140,31 @@ python3 -m humanloop observe-pcb \
   - 原生 PCB DRC **0 违规**；`V-PCB-DRC` PASS、`V-POUR` PASS
 - 证据：`router_routes6.json`、`router_apply_result6.json`、`after_router6_summary.json`、`after_router6_checks.json`
 - 边界不变：副本、仅内层 L15/L16、仅单网络点对点；通孔焊盘端点按中心接入内层盘（DRC 0 说明连接与净空成立）；开窗靠候选剔除；非载流/热签核。
+
+## 自研布线扩展二：长干线多网络（2026-12-28）
+
+在已完成四层 PI_GND + 前 4 条布线的副本上，继续用同一布线器扫更远的同网络端点对（2.5–30mm，宽度 2.0→0.6mm），又落板 5 条（均未穿 MIPI 开窗），随后重建 4 个覆铜、保存、**新会话重开**验证：
+
+| 新增 | 网络 | 端点 | 线宽 | 长度 | 新过孔 |
+|---|---|---|---:|---:|---:|
+| E | VIN_SOLAR | via(56.66,46.502) → via(56.256,63.721) | 0.8mm | 17.10mm | 0 |
+| F | 5V_SYS | via(29.408,32.291) → via(24.264,38.041)（与 B 并联的第二条 1.2mm） | 1.2mm | 8.13mm | 0 |
+| G | 5V_SYS | via(49.992,53.426) → via(57.47,41.887) | 0.6mm | 15.35mm | 1 |
+| H | 5V_SYS | via(1.24,66.838) → via(28.047,70.338)（长干线） | 1.0mm | 29.41mm | 0 |
+| I | VIN_PROT | via(60.678,68.026) → via(59.623,60.827)（与 A 并联） | 0.8mm | 8.77mm | 1 |
+
+累计结果（在原工程副本上，从 2288 线 / 296 孔 / 581 填充 / 0 覆铜出发）：
+
+| 指标 | 原工程基线 | 副本最终（新会话重开） |
+|---|---:|---:|
+| lines | 2288 | **2391** |
+| vias | 296 | **300** |
+| fills（多边形填充） | 581 | 581（未变） |
+| pours / poured | 0 / 0 | **4 / 4**（400 个填充岛） |
+| 自研粗线 | 0 | 9 条 / 4 个网络：VIN_SOLAR、VIN_PROT、5V_SYS、5V_PI（0.6–1.2mm，共约 102mm 中心线长度） |
+| 原生 PCB DRC | 0 违规 | **0 违规** |
+| `V-PCB-DRC` / `V-POUR` | PASS / FAIL | PASS / **PASS** |
+
+证据：`router_routes7.json`、`router_apply_result7.json`、`after_router7_summary.json`、`after_router7_checks.json`。
+
+边界不变：只在副本；仅内层 L15/L16、单网络点对点；开窗靠候选剔除；未做载流/热签核；F/I 是在已有粗线旁再并一条（增加铜截面，不是新拓扑）。
