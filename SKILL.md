@@ -92,7 +92,7 @@ python3 -m humanloop observe-pcb --project "/path/to/Proj/Proj.eprj3" --out runs
 - 关键规则：**过孔贯穿所有铜层**——顶/底层（L1/L2）的其它网络铜也要挡过孔，只是不挡内层走线；漏了就会在 DRC 上看到 Track to Via / Fill Region to Via。
 - 写回：`pcb_PrimitiveLine.create(net, layer, x1*MM, y1*MM, x2*MM, y2*MM, w*MM, false)`（`MM=39.37007874015748`）、`pcb_PrimitiveVia.create(net, x*MM, y*MM, hole*MM, dia*MM)`；EDA 会在与已有铜相交处自动分段，不能拿请求段数当实际段数。
 - 写完必须重建覆铜（`get(id).rebuildCopperRegion()` 每个 pour 一次），再 `save()`、关会话、新会话 `observe-pcb`，确认 `V-PCB-DRC` PASS 且计数合理。
-- 能力边界：只支持同网络过孔/点端点；只在指定铜层（实测内层 L15/L16）；开窗/挖槽靠候选坐标剔除；通孔焊盘用保守圆；不是整板自动布线。实测落板：VIN_PROT 0.8mm、5V_SYS 1.2mm/1.0mm，重开 DRC 0（见 `docs/cases/pcb-live.md`）。
+- 能力边界：支持同网络过孔与同网络通孔焊盘（layer 12）端点（SMD 焊盘不行）；只在指定铜层（实测内层 L15/L16）；开窗/挖槽靠候选坐标剔除；非本网络的通孔焊盘按保守圆避让；不是整板自动布线。实测落板：VIN_PROT 0.8mm、5V_SYS 1.2mm/1.0mm、5V_PI pad2→pad4 1.2mm，重开 DRC 0（见 `docs/cases/pcb-live.md`）。
 
 ## 真实 EDA 写回事务（v0.2 仅覆铜实测；其余按此执行）
 
